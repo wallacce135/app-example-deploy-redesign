@@ -2,13 +2,14 @@ import { useState } from 'react';
 
 const DEPLOY_INFO = {
   branch: 'feature/dark-theme',
-  version: '1.2.0-dark.2',
+  version: '1.2.0-dark.3',
   status: 'feature',
   theme: 'Dark (Cyan)',
   buildTime: typeof __BUILD_TIME__ !== 'undefined' ? __BUILD_TIME__ : 'dev',
 };
 
 const CHANGELOG = [
+  { version: '1.2.0-dark.3', branch: 'feature/dark-theme', note: 'Повышен контраст бейджей и списка изменений в тёмной теме' },
   { version: '1.2.0-dark.2', branch: 'feature/dark-theme', note: 'Добавлен переключатель тёмной и светлой темы' },
   { version: '1.2.0-dark.1', branch: 'feature/dark-theme', note: 'Добавлена тёмная палитра с бирюзовым акцентом' },
   { version: '1.2.0-dev.3', branch: 'develop', note: 'Улучшено оформление заголовка и теней карточки' },

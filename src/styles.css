@@ -120,7 +120,7 @@ h2 {
 
 .changelog-version {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: #67e8f9;
   font-weight: 600;
   font-size: 12px;
   padding: 2px 8px;
@@ -129,7 +129,7 @@ h2 {
 
 .status-badge {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: #67e8f9;
   border: 1px solid var(--accent);
   font-size: 12px;
   font-weight: 600;
@@ -185,4 +185,9 @@ h2 {
   --border: #cbd5e1;
   background: var(--bg);
   color: var(--text);
+}
+
+.page.theme-light .changelog-version,
+.page.theme-light .status-badge {
+  color: #0e7490;
 }

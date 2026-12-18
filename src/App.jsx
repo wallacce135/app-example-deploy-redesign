@@ -2,13 +2,14 @@ import { useState } from 'react';
 
 const DEPLOY_INFO = {
   branch: 'develop',
-  version: '1.2.0-dev.1',
+  version: '1.2.0-dev.2',
   status: 'dev',
   theme: 'Amber (Develop)',
   buildTime: typeof __BUILD_TIME__ !== 'undefined' ? __BUILD_TIME__ : 'dev',
 };
 
 const CHANGELOG = [
+  { version: '1.2.0-dev.2', branch: 'develop', note: 'Добавлен инспектор переменных окружения VITE_*' },
   { version: '1.2.0-dev.1', branch: 'develop', note: 'Переключена конфигурация на ветку develop с янтарной темой' },
   { version: '1.1.0', branch: 'main', note: 'Добавлен бейдж статуса stable и интерактивный счётчик' },
   { version: '1.0.0', branch: 'main', note: 'Добавлена карточка информации о деплое и список изменений' },
@@ -17,6 +18,9 @@ const CHANGELOG = [
 
 export default function App() {
   const [clicks, setClicks] = useState(0);
+  const viteEnvEntries = Object.entries(import.meta.env).filter(([key]) =>
+    key.startsWith('VITE_')
+  );
 
   return (
     <main className="page">
@@ -56,6 +60,22 @@ export default function App() {
           <button type="button" className="btn" onClick={() => setClicks((c) => c + 1)}>
             Кликнуть (+1)
           </button>
+        </div>
+
+        <div className="section">
+          <h2>Переменные окружения (VITE_*)</h2>
+          {viteEnvEntries.length === 0 ? (
+            <p className="subtitle">Переменные VITE_* не заданы.</p>
+          ) : (
+            <ul className="changelog">
+              {viteEnvEntries.map(([key, value]) => (
+                <li key={key} className="changelog-item mono">
+                  <strong>{key}:</strong>
+                  <span>{String(value)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         <div className="section">

@@ -2,13 +2,14 @@ import { useState } from 'react';
 
 const DEPLOY_INFO = {
   branch: 'develop',
-  version: '1.2.0-dev.2',
+  version: '1.2.0-dev.3',
   status: 'dev',
   theme: 'Amber (Develop)',
   buildTime: typeof __BUILD_TIME__ !== 'undefined' ? __BUILD_TIME__ : 'dev',
 };
 
 const CHANGELOG = [
+  { version: '1.2.0-dev.3', branch: 'develop', note: 'Улучшено оформление заголовка и теней карточки' },
   { version: '1.2.0-dev.2', branch: 'develop', note: 'Добавлен инспектор переменных окружения VITE_*' },
   { version: '1.2.0-dev.1', branch: 'develop', note: 'Переключена конфигурация на ветку develop с янтарной темой' },
   { version: '1.1.0', branch: 'main', note: 'Добавлен бейдж статуса stable и интерактивный счётчик' },

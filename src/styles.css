@@ -30,13 +30,13 @@ body {
 
 .card {
   width: 100%;
-  max-width: 680px;
+  max-width: 720px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 4px solid var(--accent);
-  border-radius: 12px;
+  border-top: 5px solid var(--accent);
+  border-radius: 14px;
   padding: 28px;
-  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 14px 32px rgba(217, 119, 6, 0.12);
 }
 
 .card-header {
@@ -44,6 +44,8 @@ body {
   justify-content: space-between;
   align-items: flex-start;
   gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--border);
 }
 
 h1 {

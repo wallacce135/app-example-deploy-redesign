@@ -2,13 +2,14 @@ import { useState } from 'react';
 
 const DEPLOY_INFO = {
   branch: 'feature/dark-theme',
-  version: '1.2.0-dark.1',
+  version: '1.2.0-dark.2',
   status: 'feature',
   theme: 'Dark (Cyan)',
   buildTime: typeof __BUILD_TIME__ !== 'undefined' ? __BUILD_TIME__ : 'dev',
 };
 
 const CHANGELOG = [
+  { version: '1.2.0-dark.2', branch: 'feature/dark-theme', note: 'Добавлен переключатель тёмной и светлой темы' },
   { version: '1.2.0-dark.1', branch: 'feature/dark-theme', note: 'Добавлена тёмная палитра с бирюзовым акцентом' },
   { version: '1.2.0-dev.3', branch: 'develop', note: 'Улучшено оформление заголовка и теней карточки' },
   { version: '1.2.0-dev.2', branch: 'develop', note: 'Добавлен инспектор переменных окружения VITE_*' },
@@ -20,19 +21,29 @@ const CHANGELOG = [
 
 export default function App() {
   const [clicks, setClicks] = useState(0);
+  const [isDark, setIsDark] = useState(true);
   const viteEnvEntries = Object.entries(import.meta.env).filter(([key]) =>
     key.startsWith('VITE_')
   );
 
   return (
-    <main className="page">
+    <main className={`page ${isDark ? 'theme-dark' : 'theme-light'}`}>
       <section className="card">
         <header className="card-header">
           <div>
             <h1>Timeweb Apps — Deploy Redesign Test</h1>
             <p className="subtitle">Тестовый стенд для проверки выбора веток и коммитов при деплое.</p>
           </div>
-          <span className="status-badge">{DEPLOY_INFO.status}</span>
+          <div className="header-actions">
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => setIsDark((prev) => !prev)}
+            >
+              {isDark ? 'Светлая тема' : 'Тёмная тема'}
+            </button>
+            <span className="status-badge">{DEPLOY_INFO.status}</span>
+          </div>
         </header>
 
         <div className="info-grid">

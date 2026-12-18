@@ -1,16 +1,22 @@
+import { useState } from 'react';
+
 const DEPLOY_INFO = {
   branch: 'main',
-  version: '1.0.0',
+  version: '1.1.0',
+  status: 'stable',
   theme: 'Blue (Default)',
   buildTime: typeof __BUILD_TIME__ !== 'undefined' ? __BUILD_TIME__ : 'dev',
 };
 
 const CHANGELOG = [
+  { version: '1.1.0', branch: 'main', note: 'Добавлен бейдж статуса stable и интерактивный счётчик' },
   { version: '1.0.0', branch: 'main', note: 'Добавлена карточка информации о деплое и список изменений' },
   { version: '0.1.0', branch: 'main', note: 'Инициализация React + Vite приложения' },
 ];
 
 export default function App() {
+  const [clicks, setClicks] = useState(0);
+
   return (
     <main className="page">
       <section className="card">
@@ -19,6 +25,7 @@ export default function App() {
             <h1>Timeweb Apps — Deploy Redesign Test</h1>
             <p className="subtitle">Тестовый стенд для проверки выбора веток и коммитов при деплое.</p>
           </div>
+          <span className="status-badge">{DEPLOY_INFO.status}</span>
         </header>
 
         <div className="info-grid">
@@ -38,6 +45,16 @@ export default function App() {
             <span className="info-label">Время сборки</span>
             <strong className="info-value mono">{DEPLOY_INFO.buildTime}</strong>
           </div>
+        </div>
+
+        <div className="section interactive-row">
+          <div>
+            <h2>Проверка клиентской работы React</h2>
+            <p className="subtitle">Нажатий: {clicks}</p>
+          </div>
+          <button type="button" className="btn" onClick={() => setClicks((c) => c + 1)}>
+            Кликнуть (+1)
+          </button>
         </div>
 
         <div className="section">

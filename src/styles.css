@@ -1,12 +1,12 @@
 :root {
-  --bg: #f4f7fb;
+  --bg: #fffbeb;
   --surface: #ffffff;
-  --surface-muted: #f8fafc;
+  --surface-muted: #fefce8;
   --text: #111827;
   --muted: #6b7280;
-  --accent: #2563eb;
-  --accent-soft: #dbeafe;
-  --border: #e5e7eb;
+  --accent: #d97706;
+  --accent-soft: #fef3c7;
+  --border: #fde68a;
 }
 
 * {

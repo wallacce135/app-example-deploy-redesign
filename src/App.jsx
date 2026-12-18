@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 const DEPLOY_INFO = {
   branch: 'release/v2',
-  version: '2.0.0-rc.2',
+  version: '2.0.0-rc.3',
   status: 'release-candidate',
   theme: 'Purple (Release v2)',
   buildTime: typeof __BUILD_TIME__ !== 'undefined' ? __BUILD_TIME__ : 'dev',
@@ -16,6 +16,7 @@ const INITIAL_CHECKS = [
 ];
 
 const CHANGELOG = [
+  { version: '2.0.0-rc.3', branch: 'release/v2', note: 'Обновлена документация в README с описанием веток v2' },
   { version: '2.0.0-rc.2', branch: 'release/v2', note: 'Добавлен интерактивный чеклист проверки деплоя' },
   { version: '2.0.0-rc.1', branch: 'release/v2', note: 'Инициализирована релизная ветка v2 с фиолетовой темой' },
   { version: '1.1.0', branch: 'main', note: 'Добавлен бейдж статуса stable и интерактивный счётчик' },
